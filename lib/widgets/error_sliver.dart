@@ -1,4 +1,6 @@
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 class ErrorSliver extends StatelessWidget {
@@ -21,13 +23,13 @@ class ErrorSliver extends StatelessWidget {
                   color: Theme.of(context).colorScheme.error,
                   size: 32,
                 ),
-                SizedBox(height: 12),
-                Text(
+                const SizedBox(height: 12),
+                const Text(
                   "Couldn't load notices",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                 ),
-                SizedBox(height: 4),
-                Text(
+                const SizedBox(height: 4),
+                const Text(
                   "Pull down to try again",
                   style: TextStyle(fontSize: 13, color: CupertinoColors.secondaryLabel),
                 ),

@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 import 'package:get_it/get_it.dart';
 import 'package:ip_notices/notifiers/algolia_notifier.dart';

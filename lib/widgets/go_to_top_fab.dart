@@ -1,4 +1,6 @@
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
+// ignore: deprecated_member_use, unnecessary_import
 import 'package:flutter/material.dart';
 
 class GoToTopFAB extends StatelessWidget {
