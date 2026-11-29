@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 import 'package:ip_notices/services/locator.dart';
 import 'package:ip_notices/services/theme_service.dart';

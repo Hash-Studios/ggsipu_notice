@@ -1,4 +1,5 @@
 import 'package:algolia/algolia.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:ip_notices/services/algolia_service.dart';
 import 'package:ip_notices/services/locator.dart';

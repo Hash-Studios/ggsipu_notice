@@ -1,4 +1,6 @@
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:ip_notices/services/locator.dart';
 import 'package:ip_notices/services/theme_service.dart';

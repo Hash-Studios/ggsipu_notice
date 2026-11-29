@@ -5,7 +5,10 @@
   "name": "ggsipu_notice",
   "integration_branch": "master",
   "verification": {
-    "policy_files": [".claude/docs/routing.yaml", "analysis_options.yaml", "pubspec.yaml"],
+    "policy_files": [
+      "analysis_options.yaml",
+      "pubspec.yaml"
+    ],
     "fingerprint_exclude": [
       ".dart_tool/",
       "build/",
@@ -13,10 +16,90 @@
       "server/venv/",
       "server-new/functions/venv/",
       "server-new/functions/__pycache__/"
+    ],
+    "selection": "inputs",
+    "inputs": {
+      "local_config": [
+        "lib/**",
+        "test/**",
+        "pubspec.yaml",
+        "pubspec.lock",
+        "analysis_options.yaml",
+        ".gitignore"
+      ],
+      "secrets": [
+        ".gitignore",
+        "lib/**",
+        "android/**",
+        "server/**",
+        "server-new/**",
+        "key.jks",
+        "keys.py",
+        "config.py",
+        "*.jks",
+        "**/*.jks",
+        "*.keystore",
+        "**/*.keystore"
+      ],
+      "format": [
+        "lib/**",
+        "test/**",
+        "pubspec.yaml",
+        "analysis_options.yaml"
+      ],
+      "analyze": [
+        "lib/**",
+        "test/**",
+        "pubspec.yaml",
+        "pubspec.lock",
+        "analysis_options.yaml",
+        "assets/**",
+        ".metadata"
+      ],
+      "codegen": [
+        "lib/**",
+        "pubspec.yaml",
+        "pubspec.lock",
+        "build.yaml"
+      ],
+      "test": [
+        "lib/**",
+        "test/**",
+        "pubspec.yaml",
+        "pubspec.lock",
+        "analysis_options.yaml",
+        "assets/**"
+      ],
+      "py_syntax": [
+        "server/**",
+        "server-new/**"
+      ],
+      "build_android": [
+        "lib/**",
+        "android/**",
+        "pubspec.yaml",
+        "pubspec.lock",
+        "assets/**",
+        "icon/**",
+        ".metadata",
+        "firebase.json"
+      ]
+    },
+    "inert_paths": [
+      "ios/**",
+      "web/**",
+      "windows/**",
+      "demo/**"
     ]
   },
   "risk": {
-    "rules": []
+    "rules": [
+      {
+        "match": "*",
+        "tier": "fast",
+        "why": "fallback only: classification is the adapter's own classifyChanges (adapter/classify.mjs), which has its own `*` floor"
+      }
+    ]
   },
   "review": {
     "wired": true,
@@ -29,26 +112,33 @@
       "",
       "Review is requested here only for the surfaces where a mistake escapes the checkout:",
       "",
-      "1. `server-new/functions/main.py` — it sends FCM messages to EVERY installed device.",
+      "1. `server-new/functions/main.py` \u2014 it sends FCM messages to EVERY installed device.",
       "   A push notification cannot be un-sent. Weigh dedupe, change-detection and retry",
       "   logic above everything else: a bug that re-notifies on unchanged input is the",
       "   failure mode that actually hurts users here.",
-      "2. `lib/main.dart` — Firebase/OneSignal/FCM setup, two `@pragma('vm:entry-point')`",
+      "2. `lib/main.dart` \u2014 Firebase/OneSignal/FCM setup, two `@pragma('vm:entry-point')`",
       "   top-level handlers that release-mode tree-shaking will remove if that pragma or",
       "   their top-level position is lost, and the write of every device's FCM token into",
       "   the `fcm_tokens` Firestore collection.",
-      "3. `.gitignore` — the only guard keeping `lib/keys.dart`,",
+      "3. `.gitignore` \u2014 the only guard keeping `lib/keys.dart`,",
       "   `android/app/google-services.json` and `key.jks` out of git history.",
-      "4. `android/app/build.gradle` — release signing for the published app.",
-      "5. `pubspec.yaml` — a new dependency ships inside that published app.",
+      "4. `android/app/build.gradle` \u2014 release signing for the published app.",
+      "5. `pubspec.yaml` \u2014 a new dependency ships inside that published app.",
       "",
       "Note for calibration: this repo has NO behavioural test coverage. `test/` holds one",
       "file and it is the unmodified `flutter create` counter template, which does not match",
       "this app and cannot pass. Nothing but `flutter analyze`, `dart format`, a codegen-drift",
       "check and this review stands behind the change. Do not assume coverage exists."
     ],
-    "generated": ["\\.g\\.dart$|(?:^|\\/)pubspec\\.lock$"]
+    "generated": [
+      "\\.g\\.dart$|(?:^|\\/)pubspec\\.lock$"
+    ]
   },
-  "locks": ["codegen", "dependency-resolution", "repo-format", "release"],
+  "locks": [
+    "codegen",
+    "dependency-resolution",
+    "repo-format",
+    "release"
+  ],
   "native": {}
 }
